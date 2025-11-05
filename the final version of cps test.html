@@ -1,0 +1,130 @@
+Here’s your upgraded CPS Test web page with the “Click Me” button made non-copyable and styled for a sleek, game-like experience:
+
+⚡ Final Version – CPS Test with Non-Copyable Button
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CPS Test Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at center, #0f0f0f, #000000);
+      color: #00ffcc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 0 0 10px #00ffcc;
+      margin-bottom: 10px;
+    }
+
+    #game-box {
+      background-color: #111;
+      border: 2px solid #00ffcc;
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 0 20px #00ffcc;
+    }
+
+    #click-area {
+      background-color: #222;
+      color: #00ffcc;
+      font-size: 2em;
+      padding: 30px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 20px auto;
+      transition: transform 0.1s ease;
+      user-select: none;           /* Prevents text selection */
+      -webkit-user-select: none;   /* Safari */
+      -moz-user-select: none;      /* Firefox */
+      -ms-user-select: none;       /* IE/Edge */
+    }
+
+    #click-area:active {
+      transform: scale(0.95);
+    }
+
+    #score, #timer {
+      font-size: 1.5em;
+      margin: 10px 0;
+    }
+
+    button {
+      background-color: #00ffcc;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1em;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #00e6b8;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ CPS Test</h1>
+  <div id="game-box">
+    <div id="click-area">Click Me!</div>
+    <div id="score">Clicks: 0</div>
+    <div id="timer">Time Left: 5s</div>
+    <button onclick="startGame()">Start Test</button>
+  </div>
+
+  <script>
+    let clicks = 0;
+    let timeLeft = 5;
+    let timer;
+    let running = false;
+
+    const clickArea = document.getElementById('click-area');
+    const score = document.getElementById('score');
+    const timerDisplay = document.getElementById('timer');
+
+    clickArea.addEventListener('click', () => {
+      if (running) {
+        clicks++;
+        score.textContent = `Clicks: ${clicks}`;
+      }
+    });
+
+    function startGame() {
+      if (running) return;
+      clicks = 0;
+      timeLeft = 5;
+      score.textContent = `Clicks: 0`;
+      timerDisplay.textContent = `Time Left: 5s`;
+      running = true;
+
+      timer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = `Time Left: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          running = false;
+          let cps = (clicks / 5).toFixed(2);
+          timerDisplay.textContent = `✅ CPS: ${cps}`;
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
+
+
+
+This version makes the button non-copyable, keeps the neon style, and feels like a mini game. Want me to add sound effects, anime-style background, or Arabic translation next?
